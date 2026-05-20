@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoTrack — Smart Waste Tracker & Recycling Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav>
+  <div class="nav-logo"><span class="logo-dot"></span> EcoTrack</div>
+  <ul class="nav-links">
+    <li><a href="#tracker">Tracker</a></li>
+    <li><a href="#guide">Panduan</a></li>
+    <li><a href="#tips">Tips</a></li>
+  </ul>
+  <button class="nav-cta">Mulai Lacak</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Lacak Sampahmu,<br><em>Jaga Bumi</em> Kita</h1>
+    <p class="hero-desc">EcoTrack membantu kamu memantau sampah harian, belajar cara daur ulang yang benar, dan membangun kebiasaan hidup yang lebih hijau — satu langkah kecil untuk dampak besar.</p>
+    <div class="hero-btns">
+      <a href="#tracker" class="btn-primary">🌱 Mulai Sekarang</a>
+      <a href="#guide" class="btn-secondary">📖 Lihat Panduan</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="waste-card-stack">
+      <div class="wcard wcard-tip">
+        <div class="tip-icon">♻️</div>
+        <div class="tip-title">Tip Hari Ini</div>
+        <div class="tip-text">Cuci botol plastik sebelum dibuang ke tempat daur ulang!</div>
+      </div>
+      <div class="wcard wcard-main">
+        <div class="wcard-label">Skor Lingkunganmu</div>
+        <div class="wcard-score">68</div>
+        <div class="wcard-sub">dari 100 poin</div>
+        <div class="wcard-bar"><div class="wcard-bar-fill"></div></div>
+      </div>
+      <div class="wcard wcard-stats">
+        <div class="stat-row"><span class="stat-label">Plastik didaur ulang</span><span class="stat-val">2.4 kg</span></div>
+        <div class="stat-row"><span class="stat-label">Sampah organik</span><span class="stat-val">1.8 kg</span></div>
+        <div class="stat-row"><span class="stat-label">CO₂ dihemat</span><span class="stat-val">3.2 kg</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">73%</div>
+    <div class="stat-desc">Sampah plastik bisa didaur ulang</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">2.1M</div>
+    <div class="stat-desc">Ton sampah harian di Indonesia</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">60%</div>
+    <div class="stat-desc">Potensi pengurangan jika dipilah</div>
+  </div>
+</div>
+
+<!-- ==================== TRACKER ==================== -->
+<section id="tracker">
+  <div class="section-tag">Fitur Utama</div>
+  <h2 class="section-title">Lacak Sampah<br>Harianmu</h2>
+  <p class="section-sub">Catat setiap jenis sampah yang kamu hasilkan, pantau progress daur ulangmu, dan lihat dampak nyata terhadap lingkungan.</p>
+
+  <div class="tracker-layout">
+    <div class="tracker-form-card fade-up">
+      <h3>Tambah Catatan Sampah</h3>
+      <div class="category-grid" id="catGrid">
+        <button class="cat-btn active" data-cat="plastik" data-icon="🧴" data-type="recycle" onclick="selectCat(this)">
+          <span class="cat-icon">🧴</span><span class="cat-name">Plastik</span>
+        </button>
+        <button class="cat-btn" data-cat="kertas" data-icon="📰" data-type="recycle" onclick="selectCat(this)">
+          <span class="cat-icon">📰</span><span class="cat-name">Kertas</span>
+        </button>
+        <button class="cat-btn" data-cat="kaca" data-icon="🫙" data-type="recycle" onclick="selectCat(this)">
+          <span class="cat-icon">🫙</span><span class="cat-name">Kaca</span>
+        </button>
+        <button class="cat-btn" data-cat="logam" data-icon="🥫" data-type="recycle" onclick="selectCat(this)">
+          <span class="cat-icon">🥫</span><span class="cat-name">Logam</span>
+        </button>
+        <button class="cat-btn" data-cat="organik" data-icon="🥬" data-type="organic" onclick="selectCat(this)">
+          <span class="cat-icon">🥬</span><span class="cat-name">Organik</span>
+        </button>
+        <button class="cat-btn" data-cat="elektronik" data-icon="📱" data-type="hazard" onclick="selectCat(this)">
+          <span class="cat-icon">📱</span><span class="cat-name">Elektronik</span>
+        </button>
+        <button class="cat-btn" data-cat="medis" data-icon="💊" data-type="hazard" onclick="selectCat(this)">
+          <span class="cat-icon">💊</span><span class="cat-name">Medis</span>
+        </button>
+        <button class="cat-btn" data-cat="tekstil" data-icon="👕" data-type="recycle" onclick="selectCat(this)">
+          <span class="cat-icon">👕</span><span class="cat-name">Tekstil</span>
+        </button>
+        <button class="cat-btn" data-cat="lainnya" data-icon="🗑️" data-type="landfill" onclick="selectCat(this)">
+          <span class="cat-icon">🗑️</span><span class="cat-name">Lainnya</span>
+        </button>
+      </div>
+      <div class="weight-row">
+        <label>Berat (kg)</label>
+        <input type="number" id="weightInput" value="0.5" min="0.1" max="100" step="0.1">
+      </div>
+      <div class="weight-row">
+        <label>Tanggal</label>
+        <input type="date" id="dateInput">
+      </div>
+      <button class="add-btn" onclick="addLog()">+ Tambah ke Catatan</button>
+    </div>
+
+    <div class="tracker-log fade-up">
+      <h3>Catatan Sampahku</h3>
+      <div class="log-summary">
+        <div class="log-sum-card">
+          <div class="sum-label">Total didaur ulang</div>
+          <div class="sum-val" id="totalRecycle">0.0</div>
+          <div class="sum-unit">kilogram</div>
+        </div>
+        <div class="log-sum-card">
+          <div class="sum-label">CO₂ dihemat (est.)</div>
+          <div class="sum-val" id="totalCO2">0.0</div>
+          <div class="sum-unit">kilogram CO₂</div>
+        </div>
+      </div>
+      <div class="log-list" id="logList">
+        <div class="empty-log">Belum ada catatan. Tambahkan sampah pertamamu!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== RECYCLING GUIDE ==================== -->
+<section id="guide" class="guide-section">
+  <div class="section-tag">Panduan Lengkap</div>
+  <h2 class="section-title">Cara Daur Ulang<br>yang Benar</h2>
+  <p class="section-sub">Tidak semua sampah bisa didaur ulang dengan cara yang sama. Pelajari panduan per kategori agar sampahmu benar-benar terproses.</p>
+
+  <div class="search-bar">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Cari jenis sampah..." oninput="filterGuide()">
+  </div>
+
+  <div class="guide-grid" id="guideGrid"></div>
+</section>
+
+<!-- ==================== TIPS ==================== -->
+<section id="tips" class="tips-section">
+  <div class="section-tag">Gaya Hidup Hijau</div>
+  <h2 class="section-title">Tips Kurangi Sampah<br>Setiap Hari</h2>
+  <p class="section-sub">Perubahan kecil dalam kebiasaan sehari-hari dapat membuat perbedaan besar bagi lingkungan.</p>
+
+  <div class="tips-grid">
+    <div class="tip-card fade-up">
+      <div class="tip-card-num">01</div>
+      <h4>Bawa Tas Belanja Sendiri</h4>
+      <p>Gunakan tas kain atau tas daur ulang saat berbelanja. Satu tas kain bisa menggantikan hingga 700 kantong plastik selama masa pakainya.</p>
+    </div>
+    <div class="tip-card fade-up">
+      <div class="tip-card-num">02</div>
+      <h4>Pilah Sampah di Rumah</h4>
+      <p>Sediakan 3 tempat sampah: organik, anorganik daur ulang, dan residu. Pilah sejak awal memudahkan proses pengolahan selanjutnya.</p>
+    </div>
+    <div class="tip-card fade-up">
+      <div class="tip-card-num">03</div>
+      <h4>Kompos Sampah Dapur</h4>
+      <p>Kulit buah, sisa sayuran, dan ampas kopi bisa dijadikan kompos. Hasil kompos bisa digunakan untuk pupuk tanaman di rumah.</p>
+    </div>
+    <div class="tip-card fade-up">
+      <div class="tip-card-num">04</div>
+      <h4>Kurangi Plastik Sekali Pakai</h4>
+      <p>Gunakan botol minum isi ulang, sedotan stainless, dan kotak makan sendiri. Hindari produk dengan kemasan berlebihan.</p>
+    </div>
+    <div class="tip-card fade-up">
+      <div class="tip-card-num">05</div>
+      <h4>Beli Produk Lokal & Musiman</h4>
+      <p>Produk lokal membutuhkan lebih sedikit kemasan dan transportasi. Produk musiman lebih segar dan minim pengawet.</p>
+    </div>
+    <div class="tip-card fade-up">
+      <div class="tip-card-num">06</div>
+      <h4>Donasikan Barang Bekas</h4>
+      <p>Pakaian, elektronik, dan furnitur yang tidak terpakai bisa didonasikan atau dijual kembali daripada dibuang ke tempat sampah.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="footer-logo">EcoTrack</div>
+  <p class="footer-sub"> Smart Waste Tracker & Recycling Guide</p>
+  <p class="footer-tag">SEFEST26WEBDESIGN</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
